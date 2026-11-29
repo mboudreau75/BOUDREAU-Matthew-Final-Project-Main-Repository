@@ -108,17 +108,19 @@ messages = [
     #  This is the prompt asking the AI to do something with the tools available.
     "content": f"""
      Use the files in the Final_Project_Documents folder to determine whether a given beneficiary qualifies for a U.S. L-1 nonimmigrant visa and, if so, which L-1 category the applicant qualifies under. 
-     Draft a support letter for a U.S. L-1 nonimmigrant visa petition based on the following parameters: 
-     - Use the template_L1_sl.txt file contents for the support letter format.
-     - Only use the specific visa category the applicant qualifies for based on the files and incorporate an explanation for the Beneficiary qualification based on the USCIS regulations relevant to the specified visa type.
+     Draft a support letter using the template_L1_sl.txt file for an U.S. L-1 nonimmigrant visa petition based on the following parameters: 
+     - Only use the specific visa category the applicant qualifies for based on the files.
+     - Include description of the Petitioner and ultimate parent company business operations.
+     - Describe the job duties for the Beneficiary in the Qualifying Foreign Position in the relevant section.
+     - Describe the job duties for the Beneficiary in the U.S. Position in the relevant section.
+     - Quote the relevant USCIS requirements for the visa category the Beneficiary qualifies for based on the information provided in the files and explain how the position meets the requirements.
+     - Describe the reporting structure for the Beneficiary in the Qualifying Foreign Position in the relevant section. 
+     - Describe the reporting structure for the Beneficiary in the U.S. Position in the relevant section. 
+     - When describing the reporting structure include the names and positions of all subordinates and supervisors for the Beneficiary position.
+     - List each file utilized in making a determination for content as numbered exhibits based on the order of use.
+     - Include the filing address for the L-1 petition based on the location of the U.S. Petitioner office location in the field indicated in the template.
      - Save the drafted support letter as 'Boudreau_Matthew_L-1_Support_Letter.txt' in the Final_Project_Documents folder. 
      - Never overwrite the contents of the original files."
-     - Include description of the Petitioner and ultimate parent company business operations.
-     - Include description of the job duties listed in the files for both roles in paragraph form.
-     - Include description of how each position meets each of the USCIS requirements for the visa category the Beneficiary qualifies for.
-     - Include list of any positions reporting to the Beneficiary in both the U.S. Position and Qualifying Foreign Position in the relevant sections.
-     - Include references to each file utilized in making a determination for content as numbered exhibits based on the order of use.
-     - Include the filing address for the L-1 petition based on the location of the U.S. Petitioner office location in the field indicated in the template.
      """
      }
 ]

@@ -1,0 +1,15 @@
+Reefer Operations Team - ABC Inc.
+
+Below find the proposed organization structure for Alan Delevie in the Manager, Reefer Container Operations position:
+
+Alan Delevie - Manager, Reefer Container Operations
+- James Cameron - Specialists, Reefer Container Operations (Reports directly to Alan Delevie)
+- Gale Bergeron - Specialists, Reefer Container Operations (Reports directly to Alan Delevie)
+- Bob Iger - Technicians, Reefer Container Operations (Reports directly to James Cameron and indirectly to Alan Delevie).
+- Bill Belecheck - Technicians, Reefer Container Operations (Reports directly to James Cameron and indirectly to Alan Delevie).
+- Sean Duffy - Technicians, Reefer Container Operations (Reports directly to James Cameron and indirectly to Alan Delevie).
+- Gwen Freedman - Technicians, Reefer Container Operations (Reports directly to James Cameron and indirectly to Alan Delevie).
+- Josh Shapiro - Technicians, Reefer Container Operations (Reports directly to Gale Bergeron and indirectly to Alan Delevie).
+- Alexander Hamilton - Technicians, Reefer Container Operations (Reports directly to Gale Bergeron and indirectly to Alan Delevie).
+- Beth Caspian - Technicians, Reefer Container Operations (Reports directly to Gale Bergeron and indirectly to Alan Delevie).
+- Andrea Heinz - Technicians, Reefer Container Operations (Reports directly to Gale Bergeron and indirectly to Alan Delevie).

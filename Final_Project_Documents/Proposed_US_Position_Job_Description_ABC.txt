@@ -1,11 +1,14 @@
-U.S. Position Job Description: Manager, Reefer Container Operations
+Proposed U.S. Position Job Description - Manager, Reefer Container Operations
 
-ABC Inc. operates the Port of New York and New Jersey's largest refrigerated container capacity. As Manager, Reefer Container Operations, you will be responsible for the overall management of reefer operations, maintenance activities, and refrigerated container infrastructure across the terminal.
+ABC Inc. operates the Port of New York and New Jersey's largest refrigerated container capacity. 
 
-You will lead safe, reliable, and efficient temperature-controlled cargo handling while ensuring compliance with customer requirements, regulatory standards, and operational expectations.
-Lead critical refrigerated cargo operations that directly impact customer satisfaction, cargo integrity, regulatory compliance, and terminal performance. 
-Work across operational, maintenance, engineering, planning, and customer-facing teams to drive reliability and continuous improvement. 
-Utilize advanced operational systems, reefer monitoring platforms, and Power BI reporting to support data-driven decision making.
+As Manager, Reefer Container Operations:
+
+Will be responsible for the overall management of reefer operations, maintenance activities, and refrigerated container infrastructure across the terminal.
+Will lead safe, reliable, and efficient temperature-controlled cargo handling while ensuring compliance with customer requirements, regulatory standards, and operational expectations.
+Will lead critical refrigerated cargo operations that directly impact customer satisfaction, cargo integrity, regulatory compliance, and terminal performance. 
+Will work across operational, maintenance, engineering, planning, and customer-facing teams to drive reliability and continuous improvement. 
+Will utilize advanced operational systems, reefer monitoring platforms, and Power BI reporting to support data-driven decision making.
 Contribute to terminal transformation and operational excellence initiatives. 
 
 Other Key Responsibilities:

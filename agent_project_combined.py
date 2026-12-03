@@ -5,7 +5,7 @@ import subprocess
 import requests
 
 API_URL = 'https://ollama.com/api/chat'
-MODEL = 'gpt-oss:20b'
+MODEL = 'gpt-oss:120b'
 HEADERS = {'Authorization': 'Bearer ' + os.environ['OLLAMA_API_KEY']}
 
 def list_files(path):
@@ -55,38 +55,38 @@ write_file_tool = {
     "type": "function",
     "function": {
         "name": "write_file",
-        "description": "Use this when the user wants write a file.",
+        "description": "write a text file to the Final_Project_Outputs folder.",
         "parameters": {
             "type": "object",
             "properties": {
-                "path": {"type": "string", "description": "the path with filename and extension of the file to write. Only use .txt files."},
-                "content": {"type": "string", "description": "the contents of the file."}
+                "path": {"type": "string", "description": "the full path and filename of the output file."},
+                "content": {"type": "string", "description": "the complete contents of the file."}
             },
-            "required": ["path", "contents"]
+            "required": ["path", "content"]
         }
     }
 }
 
-# run_python_tool = {
-#     "type": "function",
-#     "function": {
-#         "name": "run_python_file",
-#         "description": "Use this when the user wants to run a python file",
-#         "parameters": {
-#             "type": "object",
-#             "properties": {
-#                 "path": {"type": "string", "description": "The path of the python file to run"},
-#             },
-#             "required": ["path"]
-#         }
-#     }
-# }
+run_python_tool = {
+    "type": "function",
+    "function": {
+        "name": "run_python_file",
+        "description": "Run a python file",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "path": {"type": "string", "description": "The path of the python file to run"},
+            },
+            "required": ["path"]
+        }
+    }
+}
 
 def agent(messages):
-    tools = [list_files_tool, read_file_tool, write_file_tool]
+    tools = [list_files_tool, read_file_tool, write_file_tool, run_python_tool]
 
     payload = {
-        "model": "gpt-oss:20b",
+        "model": "gpt-oss:120b",
         "messages": messages,
         "stream": False,
         "tools": tools
@@ -107,21 +107,14 @@ messages = [
     {"role": "user", 
     #  This is the prompt asking the AI to do something with the tools available.
     "content": f"""
-     Use the files in the Final_Project_Documents folder to determine whether a given beneficiary qualifies for a U.S. L-1 nonimmigrant visa and, if so, which L-1 category the applicant qualifies under. 
-     Draft a support letter using the template_L1_sl.txt file for an U.S. L-1 nonimmigrant visa petition based on the following parameters: 
-     - Only use the specific visa category the applicant qualifies for based on the files.
-     - Include description of the Petitioner and ultimate parent company business operations.
-     - Describe the job duties for the Beneficiary in the Qualifying Foreign Position in the relevant section.
-     - Describe the job duties for the Beneficiary in the U.S. Position in the relevant section.
-     - Quote the relevant USCIS requirements for the visa category the Beneficiary qualifies for based on the information provided in the files and explain how the position meets the requirements.
-     - Describe the reporting structure for the Beneficiary in the Qualifying Foreign Position in the relevant section. 
-     - Describe the reporting structure for the Beneficiary in the U.S. Position in the relevant section. 
-     - When describing the reporting structure include the names and positions of all subordinates and supervisors for the Beneficiary position.
-     - List each file utilized in making a determination for content as numbered exhibits based on the order of use.
-     - Include the filing address for the L-1 petition based on the location of the U.S. Petitioner office location in the field indicated in the template.
-     - Save the drafted support letter as 'Boudreau_Matthew_L-1_Support_Letter.txt' in the Final_Project_Documents folder. 
-     - Never overwrite the contents of the original files."
-     """
+    Must complete the following tasks in order:
+    1. Run agent_project_sl_generate.py python code.
+    2. After running agent_project_sl_generate.py python code verify AI_L1_sl.txt file is in the Final_Project_Outputs folder.
+    3. If AI_L1_sl.txt file is verified in the Final_Project_Outputs folder run agent_project_compare_generate.py python code.
+    4. If AI_L1_sl.txt file is not verified in the Final_Project_Outputs folder repeat step 1.
+    5. After running agent_project_compare_generate.py python code verify AI_sl_comparison.txt file is in the Final_Project_Outputs folder.
+    6. If AI_sl_comparison.txt file is not in the Final_Project_Outputs folder repeat step 3.
+    """
      }
 ]
 while tool_called:
@@ -155,19 +148,18 @@ while tool_called:
         if function_name == "write_file":
             path = function_arguments["path"]
             content = function_arguments["content"]
-            #code directing where "content" is meant to be written.
             with open(path, "w") as f:
                 f.write(content)
 
             output = f"File written to {path} with content: {content}"
 
-        # if function_name == "run_python_file":
-        #     path = function_arguments["path"]
-        #     # Run the command and capture output
-        #     result = subprocess.run(['python', path], capture_output=True, text=True, check=True)
-        #     # Access the captured stdout
-        #     output = f"output of python {path}: {result}"
-
+        if function_name == "run_python_file":
+            path = function_arguments["path"]
+            # Run the command and capture output
+            result = subprocess.run(['python', path], capture_output=True, text=True, check=True)
+            # Access the captured stdout
+            output = f"output of python {path}: {result}"
+        
         tool_message = {
             "role": "tool",
             "content": f"The output of tool {function_name} is: {output}"
